@@ -52,4 +52,15 @@ __output:__ all the logs on the server
 
 ## Logger
 
+The logger should be called every time a file is accessed. The log can be used to infer the number of access to each file by a separate aggregator.
+
+### Log Description
+
+__Log Schema:__
+
 ## Metadata
+
+Contains the following information:
+
+1. Server Identifier
+2. Locations of files
