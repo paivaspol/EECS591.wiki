@@ -125,6 +125,8 @@ A log entry consists of:
 
 Metadata that is shared across servers keeps track of various data for the filesystem necessary to access files. Metadata entries for each file will take the form:
 
+### Files Stored
+
 1. `uuid`
     * *format:* string
     * *description:* the UUID of the file
@@ -134,3 +136,9 @@ Metadata that is shared across servers keeps track of various data for the files
 3. `servers`
     * *format:* string (comma-separated list)
     * *description:* a comma-separated list of the URIs of the servers that have the file
+
+### Server Information
+
+1. `URI`
+    * *format:* string
+    * *description:* the URI of the server
