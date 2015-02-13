@@ -27,12 +27,16 @@ __output:__
 
 #### __/read__ `GET`
 
-__input:__ filename
+__input:__
+
+Parameters in query string:
+* **filename:** the filename
 
 __output:__
 
-  1. _if file exists locally:_ return the file content
+  1. _if file exists locally:_ return the file content with a `200 (OK)`
   2. _if file exists on another server:_ look up where the file is and return the server id to the client
+    * **Chris' recommendation**: Have a `302 (Found)` status returned with the other server's URI
   3. _file does not exist:_ `404 (File Not Found)`
 
 #### __/transfer__ `PUT`
