@@ -19,7 +19,7 @@ A `multipart/form-data` request consisting of:
 * **file:** the file encoded in the request body
 
 __output:__
-* `200 (OK)`: if write succeeded
+* `200 (OK)`: if write succeeded, also return in JSON format the UUID of the file
 * `400 (Bad Request)`: if client provided bad request information
 * `500 (Internal Server Error)`: if write failed server-side
 
@@ -30,7 +30,7 @@ __output:__
 __input:__
 
 Parameters in query string:
-* **filename:** the filename
+* **uuid:** the UUID of the file
 
 __output:__
 
@@ -45,44 +45,93 @@ __output:__
 
 __Description:__
 
-Moves the file from the origin to the destination. When transfer is complete, delete the file from the origin.
+Moves the file from the origin to the destination. When transfer is complete, delete the file from the origin. Internally, the servers will use the REST interface to transfer files (e.g. the origin server will call a `PUT` request to `/write` on the destination server).
 
 __input:__
-* **filename:** the filename
+
+The following parameters are placed in the `body` of the request:
+* **uuid:** the UUID of the file
 * **origin:** the URI of the origin server
+  * **Chris' question:** do we even need the origin? Doesn't the server already know?
 * **destination:** the URI of the destination server
 
 __output:__
 * `200 (OK)`: if transfer succeeded
 * `400 (Bad Request)`, if client provided bad request information
 * `404 (File Not Found)`: if file not found
-* `500 (Internal Server Error)`: if move failed
+* `500 (Internal Server Error)`: if move failed server-side
 
 #### __/replicate__ `PUT`
 
-__Description:__ Replicates the file from the origin to the destination
+__Description:__
 
-__input:__ filename, origin, destination
+Replicates the file from the origin on the destination server. Internally, the servers will use the REST interface to transfer files (e.g. the origin server will call a `PUT` request to `/write` on the destination server).
 
-__output:__ `200 (OK)`, if replication succeeded. `404`, if file not found. `500`, if replication failed.
+__input:__
 
-#### __/retrieveLogs__ `GET`
+The following parameters are placed in the `body` of the request:
+* **UUID:** the UUID of the file
+* **origin:** the URI of the origin server
+  * **Chris' question:** do we even need the origin? Doesn't the server already know?
+* **destination:** the URI of the destination server
+
+__output:__
+* `200 (OK)`: if replication succeeded
+* `400 (Bad Request)`, if client provided bad request information
+* `404 (File Not Found)`: if file not found
+* `500 (Internal Server Error)`: if replication failed server-side
+
+#### __/logs__ `GET`
 
 __input:__ none
 
-__output:__ all the logs on the server
+__output:__
+* `200 (OK)`: retrieve all the logs on the server
+* `500 (Internal Server Error)`: unknown server errors
 
 ## Logger
 
-The logger should be called every time a file is accessed. The log can be used to infer the number of access to each file by a separate aggregator.
+Both servers and clients will append to a local log every time a request is made. The log can be used to infer:
+  1. the number of requests for each file
+  2. the amount of migration/replication requests made
 
-### Log Description
+A log entry consists of:
 
-__Log Schema:__
+  1. `timestamp`
+    * *format:* integer (seconds in Unix timestamp)
+    * *description:* timestamp of the request
+  2. `uuid`
+    * *format:* string, or `null` for failed `/write` requests
+    * *description:* name of the file that the request is referring to
+  3. `source_entity`
+    * *format:* string
+    * *description:* URI of the entity (e.g. either the server or a client) making the request
+  3. `destination_entity`
+    * *format:* string
+    * *description:* URI (e.g. IP address) of the server that the request is made to
+  4. `request_type`
+    * *format:* string (`write`, `read`, `transfer`, `replicate`)
+    * *description:* type of request
+  5. `status`
+    * *format:* integer (200, 400, 404, 500, etc.)
+    * *description:* the return status of the request
+  6. `latency`
+    * *format:* integer (in milliseconds)
+    * *description:* the time taken to complete the request
+  7. `size`
+    * *format:* integer (in bytes)
+    * *description:* total request payload size
+  8. `transaction_id`
+    * *format:* string
+    * *description:* an ID shared with "related requests" (may be `null`)
+    * **not sure if this is needed?**
 
 ## Metadata
 
-Contains the following information:
+Metadata that is shared across servers keeps track of various data for the filesystem necessary to access files. Metadata entries for each file will take the form:
 
-1. Server Identifier
-2. Locations of files
+1. `uuid`: the UUID of the file
+2. `filename`: the original filename of the file
+3. `server`: the URI of the server that houses the file
+
+**Note:** Note that each file may have **multiple** data entries because 
