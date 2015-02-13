@@ -14,7 +14,8 @@ The REST Interface contains the following endpoints:
 
 __input:__ the file submitted with `multipart/form-data` header
 
-__output:__ response whether the file has been written on the server or not
+__output:__ `200 (OK)`, if write succeeded. `500 (Internal Server Error)`, if write failed.
+
 [TODO]: Describe the logic of the server when it has to replicate the metadata
 
 #### __/read__ `GET`
@@ -25,7 +26,23 @@ __output:__
 
   1. _if file exists locally:_ return the file content
   2. _if file exists on another server:_ look up where the file is and return the server id to the client
-  3. _file does not exist:_ 404 File Not Found
+  3. _file does not exist:_ `404 (File Not Found)`
+
+#### __/transfer__ `PUT`
+
+__Description:__ Moves the file from the origin to the destination. Then, delete the file from the origin.
+
+__input:__ filename, origin, destination
+
+__output:__ `200 (OK)`, if move succeeded. `404`, if file not found. `500`, if move failed.
+
+#### __/replicate__ `PUT`
+
+__Description:__ Replicates the file from the origin to the destination
+
+__input:__ filename, origin, destination
+
+__output:__ `200 (OK)`, if replication succeeded. `404`, if file not found. `500`, if replication failed.
 
 #### __/retrieveLogs__ `GET`
 
