@@ -35,8 +35,7 @@ Parameters in query string:
 __output:__
 
 * `200 (OK)`: file exists locally, return the file content
-* `302 (Found)`: file is on another server, look up where the file is and return the server id to the client
-    * **Chris' recommendation**: Have a `Location` header returned with the other server's URI
+* `302 (Found)`: file is on another server, look up where the file is and return the other server's URI to the client in the response.
 * `400 (Bad Request)`, if client provided bad request information
 * `404 (File Not Found)`: file not found in system
 * `500 (Internal Server Error)`, if write failed server-side
