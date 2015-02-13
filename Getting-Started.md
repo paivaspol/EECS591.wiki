@@ -1,5 +1,3 @@
-## Basic Information
-
 **Language:** Python
 
 **Dependencies:**
