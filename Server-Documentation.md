@@ -19,9 +19,9 @@ A `multipart/form-data` request consisting of:
 * **file:** the file encoded in the request body
 
 __output:__
-* `200 (OK)`, if write succeeded
-* `400 (Bad Request)`, if client provided bad request information
-* `500 (Internal Server Error)`, if write failed server-side
+* `200 (OK)`: if write succeeded
+* `400 (Bad Request)`: if client provided bad request information
+* `500 (Internal Server Error)`: if write failed server-side
 
 [TODO]: Describe the logic of the server when it has to replicate the metadata
 
@@ -34,18 +34,29 @@ Parameters in query string:
 
 __output:__
 
-  1. _if file exists locally:_ return the file content with a `200 (OK)`
-  2. _if file exists on another server:_ look up where the file is and return the server id to the client
-    * **Chris' recommendation**: Have a `302 (Found)` status returned with the other server's URI
-  3. _file does not exist:_ `404 (File Not Found)`
+* `200 (OK)`: file exists locally, return the file content
+* `302 (Found)`: file is on another server, look up where the file is and return the server id to the client
+    * **Chris' recommendation**: Have a `Location` header returned with the other server's URI
+* `400 (Bad Request)`, if client provided bad request information
+* `404 (File Not Found)`: file not found in system
+* `500 (Internal Server Error)`, if write failed server-side
 
 #### __/transfer__ `PUT`
 
-__Description:__ Moves the file from the origin to the destination. Then, delete the file from the origin.
+__Description:__
 
-__input:__ filename, origin, destination
+Moves the file from the origin to the destination. When transfer is complete, delete the file from the origin.
 
-__output:__ `200 (OK)`, if move succeeded. `404`, if file not found. `500`, if move failed.
+__input:__
+* **filename:** the filename
+* **origin:** the URI of the origin server
+* **destination:** the URI of the destination server
+
+__output:__
+* `200 (OK)`: if transfer succeeded
+* `400 (Bad Request)`, if client provided bad request information
+* `404 (File Not Found)`: if file not found
+* `500 (Internal Server Error)`: if move failed
 
 #### __/replicate__ `PUT`
 
