@@ -51,8 +51,6 @@ __input:__
 
 The following parameters are placed in the `body` of the request:
 * **uuid:** the UUID of the file
-* **origin:** the URI of the origin server
-  * **Chris' question:** do we even need the origin? Doesn't the server already know?
 * **destination:** the URI of the destination server
 
 __output:__
@@ -71,8 +69,6 @@ __input:__
 
 The following parameters are placed in the `body` of the request:
 * **UUID:** the UUID of the file
-* **origin:** the URI of the origin server
-  * **Chris' question:** do we even need the origin? Doesn't the server already know?
 * **destination:** the URI of the destination server
 
 __output:__
