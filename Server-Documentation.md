@@ -12,9 +12,15 @@ The REST Interface contains the following endpoints:
 
 #### __/write__ `PUT`
 
-__input:__ the file submitted with `multipart/form-data` header
+__input:__
+A `multipart/form-data` request consisting of:
+* **filename:** the filename
+* **file:** the file encoded in the request body
 
-__output:__ `200 (OK)`, if write succeeded. `500 (Internal Server Error)`, if write failed.
+__output:__
+* `200 (OK)`, if write succeeded
+* `400 (Bad Request)`, if client provided bad request information
+* `500 (Internal Server Error)`, if write failed server-side
 
 [TODO]: Describe the logic of the server when it has to replicate the metadata
 
