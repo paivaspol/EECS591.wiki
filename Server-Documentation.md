@@ -91,7 +91,7 @@ __output:__
 
 ## Logger
 
-Both servers and clients will append to a local log every time a request is made. The log can be used to infer:
+Both servers and clients will append to a local log every time a request is made. Note that the log will always be kept by the requesting entity, not the responding entity, so as to be able to keep track of latency information. The log can be used to infer:
   1. the number of requests for each file
   2. the amount of migration/replication requests made
 
@@ -130,8 +130,12 @@ A log entry consists of:
 
 Metadata that is shared across servers keeps track of various data for the filesystem necessary to access files. Metadata entries for each file will take the form:
 
-1. `uuid`: the UUID of the file
-2. `filename`: the original filename of the file
-3. `server`: the URI of the server that houses the file
-
-**Note:** Note that each file may have **multiple** data entries because 
+1. `uuid`
+    * *format:* string
+    * *description:* the UUID of the file
+2. `filename`
+    * *format:* string
+    * *description:* the original filename of the file
+3. `servers`
+    * *format:* string (comma-separated list)
+    * *description:* a comma-separated list of the URIs of the servers that have the file
