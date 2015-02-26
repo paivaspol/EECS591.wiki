@@ -116,10 +116,6 @@ A log entry consists of:
   7. `response_size`
     * *format:* integer (in bytes)
     * *description:* total response payload size
-  8. `transaction_id`
-    * *format:* string
-    * *description:* an ID shared with "related requests" (may be `null`)
-    * **not sure if this is needed?**
 
 ## Metadata
 
