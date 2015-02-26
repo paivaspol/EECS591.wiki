@@ -10,7 +10,7 @@ This is the design document for the `Server`. The main responsibility of the ser
 
 The REST Interface contains the following endpoints:
 
-#### __/write__ `PUT`
+#### __/write__ `POST`
 
 __input:__
 
