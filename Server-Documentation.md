@@ -90,7 +90,7 @@ Servers will append to a local log every time a request is received. The log can
   1. the number of requests for each file
   2. the amount of migration/replication requests made
 
-A log entry consists of:
+A log entry consists of **tab-separated values** with the following components:
 
   1. `timestamp`
     * *format:* integer (seconds in Unix timestamp)
