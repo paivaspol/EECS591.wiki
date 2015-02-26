@@ -78,15 +78,22 @@ __output:__
 
 #### __/logs__ `GET`
 
-__input:__ none
+__Description:__
+
+Retrieves the log for a specific day's worth of requests on the server. Log files are stored as plaintext files in the `/log` folder of the server, with filenames formatted `YYYY-MM-DD`.
+
+__input:__
+
+Parameters in query string:
+* **date:** YYYY-MM-DD (e.g. '2015-02-14')
 
 __output:__
-* `200 (OK)`: retrieve all the logs on the server
+* `200 (OK)`: response with log file for specified date
 * `500 (Internal Server Error)`: unknown server errors
 
 ## Logger
 
-Servers will append to a local log every time a request is received. The log can be used to infer:
+Servers will append to a local log file in the `/log` folder every time a request is received. The log can be used to infer:
   1. the number of requests for each file
   2. the amount of migration/replication requests made
 
