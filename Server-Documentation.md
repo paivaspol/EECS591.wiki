@@ -17,6 +17,7 @@ __input:__
 A `multipart/form-data` request consisting of:
 * **filename:** the filename
 * **file:** the file encoded in the request body
+* *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
 * `200 (OK)`: if write succeeded, also return in JSON format the UUID of the file
@@ -31,6 +32,7 @@ __input:__
 
 Parameters in query string:
 * **uuid:** the UUID of the file
+* *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
 
@@ -51,6 +53,7 @@ __input:__
 The following parameters are placed in the `body` of the request:
 * **uuid:** the UUID of the file
 * **destination:** the URI of the destination server
+* *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
 * `200 (OK)`: if transfer succeeded
@@ -69,6 +72,7 @@ __input:__
 The following parameters are placed in the `body` of the request:
 * **UUID:** the UUID of the file
 * **destination:** the URI of the destination server
+* *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
 * `200 (OK)`: if replication succeeded
@@ -86,6 +90,7 @@ __input:__
 
 Parameters in query string:
 * **date:** YYYY-MM-DD (e.g. '2015-02-14')
+* *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
 * `200 (OK)`: response with log file for specified date
