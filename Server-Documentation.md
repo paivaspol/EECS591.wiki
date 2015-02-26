@@ -86,7 +86,7 @@ __output:__
 
 ## Logger
 
-Both servers and clients will append to a local log every time a request is made. Note that the log will always be kept by the requesting entity, not the responding entity, so as to be able to keep track of latency information. The log can be used to infer:
+Servers will append to a local log every time a request is received. The log can be used to infer:
   1. the number of requests for each file
   2. the amount of migration/replication requests made
 
@@ -110,12 +110,12 @@ A log entry consists of:
   5. `status`
     * *format:* integer (200, 400, 404, 500, etc.)
     * *description:* the return status of the request
-  6. `latency`
-    * *format:* integer (in milliseconds)
-    * *description:* the time taken to complete the request
-  7. `size`
+  6. `request_size`
     * *format:* integer (in bytes)
     * *description:* total request payload size
+  7. `response_size`
+    * *format:* integer (in bytes)
+    * *description:* total response payload size
   8. `transaction_id`
     * *format:* string
     * *description:* an ID shared with "related requests" (may be `null`)
