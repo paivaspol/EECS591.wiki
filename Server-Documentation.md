@@ -97,12 +97,12 @@ __output:__
 
 __Description:__
 
-Retrieves the log for a specific day's worth of requests on the server. Log files are stored as plaintext files in the `/log` folder of the server, with filenames formatted `YYYY-MM-DD`.
+Retrieves the log for a specific day's worth of requests on the server. Log files are stored as plaintext files in the `/log` folder of the server, with filenames formatted `YYYY-MM-DD` in UTC.
 
 __input:__
 
 Parameters in query string:
-* **date:** YYYY-MM-DD (e.g. '2015-02-14')
+* **date:** YYYY-MM-DD (e.g. '2015-02-14') in UTC
 * *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
