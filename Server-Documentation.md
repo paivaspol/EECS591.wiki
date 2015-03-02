@@ -80,6 +80,19 @@ __output:__
 * `404 (File Not Found)`: if file not found
 * `500 (Internal Server Error)`: if replication failed server-side
 
+#### __/file_exists__ `GET`
+
+__Description:__
+
+Returns whether the file is on the machine or not.
+
+__input:__
+* **UUID:** the UUID of the file
+
+__output:__
+* `200 (OK)`: File is on the server
+* `404 (File Not Found)`: File is not on the server
+
 #### __/logs__ `GET`
 
 __Description:__
