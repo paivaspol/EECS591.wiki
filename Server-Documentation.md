@@ -135,10 +135,7 @@ A log entry consists of **tab-separated values** with the following components:
   5. `status`
     * *format:* integer (200, 400, 404, 500, etc.)
     * *description:* the return status of the request
-  6. `request_size`
-    * *format:* integer (in bytes)
-    * *description:* total request payload size
-  7. `response_size`
+  6. `response_size`
     * *format:* integer (in bytes)
     * *description:* total response payload size
 
