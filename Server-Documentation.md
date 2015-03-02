@@ -20,7 +20,7 @@ A `multipart/form-data` request consisting of:
 * *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
-* `200 (OK)`: if write succeeded, also return in JSON format the UUID of the file
+* `201 (Created)`: if write succeeded, also return in JSON format the UUID of the file
 * `400 (Bad Request)`: if client provided bad request information
 * `500 (Internal Server Error)`: if write failed server-side
 
