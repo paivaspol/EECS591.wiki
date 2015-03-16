@@ -102,7 +102,7 @@ Retrieves the log for a specific day's worth of requests on the server. Log file
 __input:__
 
 Parameters in query string:
-* **date:** YYYY-MM-DD (e.g. '2015-02-14') in UTC
+* *date:* YYYY-MM-DD (e.g. '2015-02-14') in UTC, if unspecified, will return earliest log
 * *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 
 __output:__
