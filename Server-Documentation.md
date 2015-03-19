@@ -33,6 +33,7 @@ __input:__
 Parameters in query string:
 * **uuid:** the UUID of the file
 * *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
+* *delay:* an optional parameter that the user can specify to have the server delay for the amount of time, in seconds, passed in.
 
 __output:__
 
