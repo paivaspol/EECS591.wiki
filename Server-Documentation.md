@@ -109,6 +109,21 @@ __output:__
 * `200 (OK)`: response with log file for specified date
 * `500 (Internal Server Error)`: unknown server errors
 
+#### __/can_move_file__ `GET`
+
+__Description:__
+
+Returns the storage space left on the server. 
+
+__input:__
+
+Parameters in query string:
+* N/A
+
+__output:__
+* `200 (OK)`: respond with the storage space on the server
+* `413 (Request Entity Too Large)`: respond with the storage space on the server
+
 ## Logger
 
 Servers will append to a local log file in the `/log` folder every time a request is received. The log can be used to infer:
