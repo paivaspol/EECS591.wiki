@@ -34,6 +34,7 @@ Parameters in query string:
 * **uuid:** the UUID of the file
 * *ip:* the requester's IP (for simulation's sake) - default to actual client IP if not specified
 * *delay:* an optional parameter that the user can specify to have the server delay for the amount of time, in seconds, passed in.
+* *source_uuid:* an optional parameter to denote that this is a request from another data item - describes data interdependencies
 
 __output:__
 
@@ -142,16 +143,19 @@ A log entry consists of **tab-separated values** with the following components:
   3. `source_entity`
     * *format:* string
     * *description:* URI of the entity (e.g. either the server or a client) making the request
-  3. `destination_entity`
+  4. `source_uuid`
+    * *format:* string
+    * *description:* UUID of a data item that is making the request, if any
+  5. `destination_entity`
     * *format:* string
     * *description:* URI (e.g. IP address) of the server that the request is made to
-  4. `request_type`
+  6. `request_type`
     * *format:* string (`write`, `read`, `transfer`, `replicate`)
     * *description:* type of request
-  5. `status`
+  7. `status`
     * *format:* integer (200, 400, 404, 500, etc.)
     * *description:* the return status of the request
-  6. `response_size`
+  8. `response_size`
     * *format:* integer (in bytes)
     * *description:* total response payload size
 
