@@ -16,7 +16,7 @@ _Issues:_
 
 1. _Cost keeps increasing:_ Since the data is replicated without deletion of unnecessary replicas, the cost of storing the data can be high. (Assuming that the cost of storing the data is not a fixed one time cost.)
 2. _Storage Shortage:_ this issue is related to (1) because the algorithm replicates the data without deleting the data, the storage is going to be full at one point. 
-3. _Adapting to __real__ workload change or burst:_ Volley or a centralized algorithm have a better understanding of the overall access pattern because it is looking at the access log over a period of time. On the other hand the distributed algorithm looks at the current access pattern, so it can only capture the __real__ access pattern change by luck.
+3. _Adapting to **real** workload change or burst:_ Volley or a centralized algorithm have a better understanding of the overall access pattern because it is looking at the access log over a period of time. On the other hand the distributed algorithm looks at the current access pattern, so it can only capture the __real__ access pattern change by luck.
 
 To deal with these issues, I suggest the following modifications to Volley:
 
