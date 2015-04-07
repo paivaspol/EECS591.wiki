@@ -23,3 +23,9 @@ To deal with these issues, I suggest the following modifications to Volley:
 1. Volley should be able to recommend a `DELETE` operation where the server should delete an object from its local storage. This operation handles issues (1) and (2). 
 2. Volley should be able to recommend a `REPLICATE` operation where the server should replicate an object from one server to another server. This handles issue (3).
 3. Volley should also consider the `cost` of transferring or replication an object. We use AWS cost model as the cost model. We would like to minimize the cost of handling data or we can assume that we do not want to transfer or replicate data if it is not necessary.
+
+## System Design
+
+1. _Server_ runs the distributed algorithm and stores the files.
+2. _Aggregator_ retrieves the access logs from the server and triggers the algorithm.
+3. _Algorithm Handler_ runs the algorithm and sends the request to the server as needed.
