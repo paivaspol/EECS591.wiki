@@ -16,8 +16,10 @@ _Issues:_
 
 1. _Cost keeps increasing:_ Since the data is replicated without deletion of unnecessary replicas, the cost of storing the data can be high. (Assuming that the cost of storing the data is not a fixed one time cost.)
 2. _Storage Shortage:_ this issue is related to (1) because the algorithm replicates the data without deleting the data, the storage is going to be full at one point. 
-3. _Adapting to *real* workload change or burst:_ Volley or a centralized algorithm have a better understanding of the overall access pattern because it is looking at the access log over a period of time. On the other hand the distributed algorithm looks at the current access pattern, so it can only capture the __real__ access pattern change by luck.
+3. _Adapting to __real__ workload change or burst:_ Volley or a centralized algorithm have a better understanding of the overall access pattern because it is looking at the access log over a period of time. On the other hand the distributed algorithm looks at the current access pattern, so it can only capture the __real__ access pattern change by luck.
 
 To deal with these issues, I suggest the following modifications to Volley:
 
-1. 
+1. Volley should be able to recommend a `DELETE` operation where the server should delete an object from its local storage. This operation handles issues (1) and (2). 
+2. Volley should be able to recommend a `REPLICATE` operation where the server should replicate an object from one server to another server. This handles issue (3).
+3. Volley should also consider the `cost` of transferring or replication an object. We use AWS cost model as the cost model. We would like to minimize the cost of handling data or we can assume that we do not want to transfer or replicate data if it is not necessary.
