@@ -24,6 +24,19 @@ To deal with these issues, I suggest the following modifications to Volley:
 2. Volley should be able to recommend a `REPLICATE` operation where the server should replicate an object from one server to another server. This handles issue (3).
 3. Volley should also consider the `cost` of transferring or replication an object. We use AWS cost model as the cost model. We would like to minimize the cost of handling data or we can assume that we do not want to transfer or replicate data if it is not necessary.
 
+## Implementation Details
+
+### `DELETE` Recommendation
+
+`DELETE` should be recommended in two scenarios:
+
+1. Remove the replica that was created by the distributed algorithm, but it is not necessary anymore. (The workload was a burst and the burst is gone.) 
+2. Remove any stale replica.
+
+To remove the replica that was created by the distributed algorithm, the server should look at the logs it gets from the current interval. The recommender should keep track of all the replications triggered by the distributed algorithm, in which the log entries are annotated with `DISTRIBUTED_REPLICATION`. The recommender knows when the data is replicated, so it can track how frequent the data is being accessed after the replication. If the data is not being accessed that often, under a threshold, it implies that the distributed replication was triggered because of a burst of access to that data item. With this information, the recommender should recommend the `DELETE` operation to the servers.
+
+Dealing with stale replicas is trickier than removing replicas created from the distributed algorithm. This is because we have to keep track of all the replicas that have been created over time; requiring the recommender to maintain some state (not sure if this is desirable or not.) We should keep track of the server that handles the most load for each server. A naive implementation picks the server that has the most frequent access to an item. A better implementation would look into recent access pattern trends. If an item has not been accessed between two executions of Volley, we assume that the item is stale and we should remove all replicas in all the servers except the one that is most accessed. An alternative approach would be removing one replica at a time starting from the replica that is least accessed.
+
 ## System Design
 
 1. _Server_ runs the distributed algorithm and stores the files.
